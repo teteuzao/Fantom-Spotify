@@ -1,6 +1,6 @@
-# Spotify Link — VRChat
+# Fantom Spotify — VRChat
 
-Repositório de distribuição e atualização do **Spotify Link**, o app para Windows que
+Repositório de distribuição e atualização do **Fantom Spotify**, o app para Windows que
 manda o áudio do Spotify (ou de qualquer som do PC) para dentro do VRChat como um
 stream ao vivo, via **topaz.chat** — host da allowlist global do VRChat, sem túnel e
 sem conta. Aqui ficam apenas o executável, o manifesto de atualização, o alias de
@@ -69,8 +69,8 @@ repositório.
 
 ## Como usar
 
-1. Baixe o `spotify-link.exe` da raiz do repositório (ou o asset do GitHub Release
-   correspondente).
+1. Baixe o `Fantom_Spotify_1.0.0.exe` da raiz do repositório (ou o asset do GitHub
+   Release correspondente).
 2. Abra o arquivo. O painel mostra o link atual (formato `rtspt://topaz.chat/live/<chave>`).
 3. Na seção 1, confira a fonte (`CABLE Output`) e clique em **TESTAR (2s)** — precisa
    aparecer "áudio detectado: mean -xx dB". Se aparecer "silêncio", o Spotify não está
@@ -94,8 +94,8 @@ volume da TV do mundo e o botão **TESTAR (2s)** no painel.
 
 ## Arquivos neste repositório
 
-- `spotify-link.exe` — app único (WinForms, C#/.NET 4.x, protegido com ConfuserEx) com o
-  ffmpeg embutido em gzip.
+- `Fantom_Spotify_1.0.0.exe` — app único (WinForms, C#/.NET 4.x, protegido com ConfuserEx)
+  com o ffmpeg embutido em gzip. O nome do arquivo segue `Fantom_Spotify_<versão>.exe`.
 - `spotify-link-version.txt` — manifesto de atualização:
   `version=`, `exe=`, `notes=`, `sha256=`.
 - `release/spotify-link-version.txt` — alias de compatibilidade (instalações antigas).
