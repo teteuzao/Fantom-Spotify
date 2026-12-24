@@ -2,4 +2,4 @@
 version=1.0.0
 exe=https://raw.githubusercontent.com/teteuzao/Fantom-Spotify/refs/heads/main/spotify-link.exe
 notes=versao 1.0.0 - primeira versao em C# (.NET) do Spotify Link: painel HUD WinForms com audio do Spotify via dshow + topaz.chat (allowlist global VRChat), capa PNG/JPG/GIF em 640x360, link rtspt copiavel, reconexao automatica, ffmpeg embutido (gzip), atualizacao automatica por manifesto no GitHub, contador de uso silencioso e publicador.
-sha256=76b81ab0c932bb70e7edd3cd346481d66d62759a519eadb22ed772fdb66db6ba
+sha256=f46102bdfa92e6939406d698244679f74a146abab043949ed8663bebf6381560
