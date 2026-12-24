@@ -28,10 +28,10 @@ repositório.
   (ok/warn/erro) e botão LIMPAR.
 - **Guia "Como usar"** embutido (instalar VB-Cable, mandar o Spotify para o CABLE Input,
   ouvir no fone pelo "Ouvir este dispositivo", gerar link e colar no player do VRChat).
-- **Configuração persistente** em `%APPDATA%\spotify-link\config.json` (device, bitrate,
-  key, cover, auto_reconnect), com `url.txt` e `last.log` na mesma pasta.
+- **Configuração persistente** em `%APPDATA%\Fantom Spotify\config.json` (device, bitrate,
+  key, cover, auto_reconnect), com `last.log` na mesma pasta; `url.txt` fica em `%LOCALAPPDATA%\Fantom Spotify`.
 - **ffmpeg embutido** (comprimido em gzip dentro do exe) — não precisa instalar nada;
-  na primeira execução é extraído para `%APPDATA%\spotify-link\bin\ffmpeg.exe`
+  na primeira execução é extraído para `%LOCALAPPDATA%\Fantom Spotify\bin\ffmpeg.exe`
   (tamanho + SHA-256 conferidos).
 - **Janela de entrada com verificação obrigatória**: antes de abrir o painel, uma janela
   confere a atualização no GitHub. Só libera o botão **Entrar** se conseguir acessar o
@@ -43,7 +43,7 @@ repositório.
   `spotify-link-version.txt` no GitHub a cada 10 minutos; se a versão for mais nova,
   baixa o exe, valida MZ/PE + SHA-256, troca o arquivo por script oculto e reabre.
 - **Contador de uso silencioso e anônimo**: id aleatório (`dev-` + 32 hex) em
-  `%APPDATA%\spotify-link\device-id.json`, versão, arquitetura (`PC x64`) e nome/release
+  `%LOCALAPPDATA%\Fantom Spotify\device-id.json`, versão, arquitetura (`PC x64`) e nome/release
   do Windows. Um ping ao abrir e no máximo 1 por hora; falha é ignorada. Sem dados
   pessoais. Com Worker configurado envia `POST /ping`; sem Worker cai no contador
   diário do abacus (`teteuzao-spotify-link`).
