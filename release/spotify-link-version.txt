@@ -1,5 +1,5 @@
 # manifesto de atualizacao do Fantom Spotify
 version=1.0.0
 exe=https://raw.githubusercontent.com/teteuzao/Fantom-Spotify/refs/heads/main/Fantom_Spotify_1.0.0.exe
-notes=versao 1.0.0 - primeira versao em C# (.NET) do Fantom Spotify: painel HUD WinForms com audio do Spotify via dshow + topaz.chat (allowlist global VRChat), capa PNG/JPG/GIF em 640x360, link rtspt copiavel, reconexao automatica, ffmpeg embutido (gzip), atualizacao automatica por manifesto no GitHub, contador de uso silencioso e publicador.
-sha256=9d107f5bd4843ee3fa282da0b8204df2bdb81981fa811777028ea005acf5a888
+notes=versao 1.0.0 - primeira versao em C# (.NET) do Fantom Spotify: painel HUD WinForms para transmitir o audio do Spotify (ou qualquer som do PC) ao vivo para o VRChat, capa PNG/JPG/GIF em 640x360, link copiavel, reconexao automatica, ffmpeg embutido (gzip), atualizacao automatica por manifesto no GitHub, contador de uso silencioso e publicador.
+sha256=5544b989e4ab798ee4fc650e721f4cb8e5c7a90aebc3312e1c02dba8ef992045
