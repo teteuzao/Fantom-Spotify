@@ -1,5 +1,5 @@
-# manifesto de atualizacao do Spotify Link
+# manifesto de atualizacao do Fantom Spotify
 version=1.0.0
-exe=https://raw.githubusercontent.com/teteuzao/Fantom-Spotify/refs/heads/main/spotify-link.exe
-notes=versao 1.0.0 - primeira versao em C# (.NET) do Spotify Link: painel HUD WinForms com audio do Spotify via dshow + topaz.chat (allowlist global VRChat), capa PNG/JPG/GIF em 640x360, link rtspt copiavel, reconexao automatica, ffmpeg embutido (gzip), atualizacao automatica por manifesto no GitHub, contador de uso silencioso e publicador.
-sha256=aa71e1313492411100bc1b8280d34110831114fe5043c463d83741de0a45f040
+exe=https://raw.githubusercontent.com/teteuzao/Fantom-Spotify/refs/heads/main/Fantom_Spotify_1.0.0.exe
+notes=versao 1.0.0 - primeira versao em C# (.NET) do Fantom Spotify: painel HUD WinForms com audio do Spotify via dshow + topaz.chat (allowlist global VRChat), capa PNG/JPG/GIF em 640x360, link rtspt copiavel, reconexao automatica, ffmpeg embutido (gzip), atualizacao automatica por manifesto no GitHub, contador de uso silencioso e publicador.
+sha256=9538dfb219823f7ab5d23e668132a78e02cf5521138776f0e691f22e8ccb58da
