@@ -33,9 +33,15 @@ repositório.
 - **ffmpeg embutido** (comprimido em gzip dentro do exe) — não precisa instalar nada;
   na primeira execução é extraído para `%APPDATA%\spotify-link\bin\ffmpeg.exe`
   (tamanho + SHA-256 conferidos).
-- **Atualização automática**: confere o manifesto `spotify-link-version.txt` no GitHub
-  ao abrir e a cada 10 minutos; se a versão for mais nova, baixa o exe, valida MZ/PE +
-  SHA-256, troca o arquivo por script oculto e reabre.
+- **Janela de entrada com verificação obrigatória**: antes de abrir o painel, uma janela
+  confere a atualização no GitHub. Só libera o botão **Entrar** se conseguir acessar o
+  GitHub e confirmar que você está na versão mais recente; se estiver desatualizado, ela
+  baixa, valida MZ/PE + SHA-256, troca o exe, reabre e só então libera. Se der erro, o
+  botão não libera e aparece o pedido de contato pelo Discord (**teteuzao_**) ou GitHub
+  (**github.com/teteuzao**).
+- **Atualização automática**: depois de entrar, o app recheca o manifesto
+  `spotify-link-version.txt` no GitHub a cada 10 minutos; se a versão for mais nova,
+  baixa o exe, valida MZ/PE + SHA-256, troca o arquivo por script oculto e reabre.
 - **Contador de uso silencioso e anônimo**: id aleatório (`dev-` + 32 hex) em
   `%APPDATA%\spotify-link\device-id.json`, versão, arquitetura (`PC x64`) e nome/release
   do Windows. Um ping ao abrir e no máximo 1 por hora; falha é ignorada. Sem dados
@@ -97,10 +103,17 @@ volume da TV do mundo e o botão **TESTAR (2s)** no painel.
 
 ## Atualização
 
-O app confere o manifesto no GitHub (`raw.githubusercontent.com`), compara a versão
-(`BuildInfo.AppVersion`) e, se houver uma mais nova, baixa o exe, valida PE + SHA-256,
-troca o arquivo e reabre. O exe é ofuscado (rename unicode, control flow, constants,
-ref proxy, resources, anti debug/dump/ildasm, anti tamper, harden, compressor).
+Ao abrir, a janela de verificação lê o manifesto no GitHub (`raw.githubusercontent.com`),
+compara com a versão local (`BuildInfo.AppVersion`) e só libera o botão **Entrar** quando
+a consulta dá certo e o app está atualizado. Se houver versão mais nova, ela baixa o exe,
+valida PE + SHA-256, aplica (troca o arquivo por script oculto e reabre) — o painel só
+abre depois disso. Sem acesso ao GitHub ou com manifesto inválido, o botão **Entrar** fica
+bloqueado e a janela pede para falar pelo Discord (**teteuzao_**) ou GitHub
+(**github.com/teteuzao**).
+
+Depois de entrar, o app recheca o manifesto a cada 10 minutos. O exe é ofuscado (rename
+unicode, control flow, constants, ref proxy, resources, anti debug/dump/ildasm, anti
+tamper, harden, compressor).
 
 ## Contador de uso
 
