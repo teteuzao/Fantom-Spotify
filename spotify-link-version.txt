@@ -1,5 +1,5 @@
 # manifesto de atualizacao do Fantom Spotify
-version=1.0.0
-exe=https://raw.githubusercontent.com/teteuzao/Fantom-Spotify/refs/heads/main/Fantom_Spotify_1.0.0.exe
-notes=versao 1.0.0 - app nativo C++ Win32 com ffmpeg/x264 estaticos; atualizador nativo: o update grava o exe novo com o nome da versao (Fantom_Spotify_<versao>.exe), renomeia o exe em uso para .old, inicia o novo com --wait-pid e apaga o .old (com rollback se falhar); GIF animado (splitter proprio + delay real do GCE), encoder Baseline single-slice (ultrafast + 1 thread + zerolatency), bitrate 500k/1M/2M, SWS_LANCZOS, amplificador 100-300% ao vivo (ZMQ) e VERSIONINFO no PE.
-sha256=804bb006ddf20e8750f1eadc76fa0c864b56a7322bf9b75f84a628b6c6051ccb
+version=1.0.1
+exe=https://raw.githubusercontent.com/teteuzao/Fantom-Spotify/refs/heads/main/Fantom_Spotify_1.0.1.exe
+notes=versao 1.0.1 - app nativo C++ Win32 com ffmpeg/x264 estaticos; atualizador nativo: o update grava o exe novo com o nome da versao (Fantom_Spotify_<versao>.exe), renomeia o exe em uso para .old, inicia o novo com --wait-pid e apaga o .old (com rollback se falhar); troca de fonte de audio e de capa (imagem/GIF) ao vivo com a transmissao ativa, sem reiniciar (audio: reabre so a captura dshow e refaz o grafo; capa: recarrega o CoverSet na sessao e o GIF recomeca do quadro 0); GIF animado (splitter proprio + delay real do GCE), encoder Baseline single-slice (ultrafast + 1 thread + zerolatency), bitrate 500k/1M/2M, SWS_LANCZOS, amplificador 100-300% ao vivo (filtro no grafo) e VERSIONINFO no PE.
+sha256=3314756070dbac75a728628087a4da50ed80ca22d5ac9e93e5d66cd2751ed3a1
