@@ -16,9 +16,14 @@ do programa é privado e não fica neste repositório.
   detecta loopback (CABLE Output / Voicemeeter / Stereo Mix) e tem botão **Testar (2s)**
   com `mean/max dB` para confirmar que está saindo som.
 - **Bitrate AAC**: 128k, 192k, 256k ou 320k.
-- **Capa do vídeo**: PNG/JPG/BMP/WebP (imagem parada) ou GIF animado em 640×360 @ 15 fps
-  com borda preta; sem capa, vai tela preta 320×180 (só áudio). Trocar a capa com a
-  transmissão rodando reinicia a transmissão sozinho.
+- **Capa do vídeo**: o padrão é o `logo.png` do Fantom Spotify em 640×360 @ 15 fps
+  (ajustado com bordas pretas); dá para escolher PNG/JPG/BMP/WebP (imagem parada) ou GIF
+  animado, e o botão **Padrão** volta ao logo (o rótulo mostra só `padrão`). Trocar a
+  capa com a transmissão rodando reinicia a transmissão sozinho.
+- **Amplificador de volume**: 100% (normal), 125%, 150%, 200% ou 300% (`Volume
+  (Amplificador)` na seção 2). Ganho linear em float com limitador lookahead (0.95)
+  antes do AAC — aumenta o volume sem clipar; em 100% o ganho fica 1 e o limitador em 1
+  (transparente). Trocar com a transmissão rodando aplica na hora, sem reiniciar.
 - **Chave / link**: chave `teu-…` gerada e editável; gera o link, copia para o
   clipboard e grava `url.txt`.
 - **Iniciar / parar** a qualquer hora (o app não transmite sozinho ao abrir).
@@ -56,12 +61,14 @@ do programa é privado e não fica neste repositório.
 3. Na seção 1, confira a fonte (`CABLE Output`) e clique em **Testar (2s)** — precisa
    aparecer "áudio detectado: mean -xx dB". Se aparecer "silêncio", o Spotify não está
    tocando nessa saída.
-4. (Opcional) Seção 2: escolha o bitrate e a **capa do vídeo** (PNG/JPG/GIF).
+4. (Opcional) Seção 2: escolha o bitrate, o **Volume (Amplificador)** (100% a 300%) e
+   a **capa do vídeo** (PNG/JPG/GIF); sem escolher capa, o vídeo usa o logo do Fantom
+   Spotify.
 5. Clique em **Iniciar transmissão**. O status vai para **TRANSMITINDO** e o
    cronômetro ON AIR começa.
 6. Clique em **Copiar link** e cole o link inteiro no player do VRChat (modo
    Stream / Live).
-7. Tela preta é normal: o vídeo é preto de propósito; o som é o Spotify.
+7. O vídeo padrão é o logo do Fantom Spotify; o som é o Spotify.
 8. Para parar, clique em **Parar transmissão** (ou feche o app).
 
 **Não ouve nada no VRChat?** Confira o volume do mundo (menu Audio → World > 0%), o
@@ -99,10 +106,13 @@ anti tamper, harden, compressor).
 
 ## Contador de uso
 
-Silencioso e anônimo: sem e-mail, sem IP salvo, sem arquivos, sem conteúdo. Um hit por
-dia (um por PC por dia); no modo detalhado envia também a versão do app, a arquitetura
-(`PC x64`/`PC x86`) e o nome/release do Windows. O painel de leitura é local
-(`tools\painel-uso`, fora deste repositório).
+Silencioso e anônimo: sem e-mail, sem IP salvo, sem arquivos, sem conteúdo. O app gera
+um id aleatório (`dev-` + 32 hex) e envia um ping ao abrir e no máximo 1 por hora para
+o Worker de telemetria (o mesmo esquema do Fantom SkinsVRChat PC), com a versão do app,
+a arquitetura (`PC x64`/`PC x86`) e o nome/release do Windows. O painel de leitura é
+local (`tools\painel-uso`, fora deste repositório): cards de ativos (5 min / 1h / 24h /
+7 dias / 30 dias) e lista por PC. Sem conexão com o Worker, cai no contador diário
+anônimo (abacus, um hit por PC por dia).
 
 ## Criador
 
