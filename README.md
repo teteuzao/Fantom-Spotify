@@ -9,7 +9,7 @@ do programa é privado e não fica neste repositório.
 
 - **Transmite o som do PC para o VRChat** — o áudio que sai do Spotify (ou de
   qualquer app) vira um stream ao vivo que o player do VRChat abre direto.
-- **Painel** (janela única, 700×680, tema escuro): status vivo (PARADO / INICIANDO /
+- **Painel** (janela única, 700×816, tema escuro): status vivo (PARADO / INICIANDO /
   TRANSMITINDO / RECONECTANDO / ERRO), relógio, chips de telemetria (SRC, AAC, VIDEO,
   ON AIR) e link com **Copiar link**.
 - **Escolha da fonte de áudio**: lista os dispositivos de captura do Windows,
@@ -19,7 +19,11 @@ do programa é privado e não fica neste repositório.
 - **Capa do vídeo**: o padrão é o `logo.png` do Fantom Spotify em 640×360 @ 15 fps
   (ajustado com bordas pretas); dá para escolher PNG/JPG/BMP/WebP (imagem parada) ou GIF
   animado, e o botão **Padrão** volta ao logo (o rótulo mostra só `padrão`). Trocar a
-  capa com a transmissão rodando reinicia a transmissão sozinho.
+  capa com a transmissão rodando aplica ao vivo, sem reiniciar.
+- **Microfone com push-to-talk**: seção 3 do painel; escolha o microfone (troca ao vivo
+  sem parar a transmissão), configure a tecla ou botão do mouse e segure **Falar
+  (segure)** no painel — ou a tecla/botão configurado — para falar. Enquanto fala, a
+  fonte principal abaixa (ducking) e a voz é somada ao stream; soltou, corta.
 - **Amplificador de volume**: 100% (normal), 125%, 150%, 200% ou 300% (`Volume
   (Amplificador)` na seção 2). Ganho linear em float com limitador lookahead (0.95)
   antes do AAC — aumenta o volume sem clipar; em 100% o ganho fica 1 e o limitador em 1
@@ -46,7 +50,8 @@ do programa é privado e não fica neste repositório.
   (**github.com/teteuzao**).
 - **Atualização automática**: depois de entrar, o app recheca o manifesto
   `spotify-link-version.txt` no GitHub a cada 10 minutos; se a versão for mais nova,
-  baixa o exe, valida MZ/PE + SHA-256, troca o arquivo por script oculto e reabre.
+  baixa o exe, valida MZ/PE + SHA-256, renomeia o exe em uso para .old, copia o novo e
+  reabre com `--wait-pid`.
 - **Contador de uso silencioso e anônimo**: um hit por dia, sem dados pessoais (versão,
   arquitetura `PC x64` e nome/release do Windows quando há o modo detalhado).
 
@@ -56,7 +61,7 @@ do programa é privado e não fica neste repositório.
    para `CABLE Input (VB-Audio Virtual Cable)` (Spotify → Configurações → Áudio →
    Saída de áudio do dispositivo). Para continuar ouvindo no fone, use
    Windows → Som → Gravação → `CABLE Output` → Propriedades → aba "Ouvir".
-2. Baixe o `Fantom_Spotify_1.0.1.exe` da raiz do repositório (ou o asset do GitHub
+2. Baixe o `Fantom_Spotify_1.0.2.exe` da raiz do repositório (ou o asset do GitHub
    Release correspondente) e abra.
 3. Na seção 1, confira a fonte (`CABLE Output`) e clique em **Testar (2s)** — precisa
    aparecer "áudio detectado: mean -xx dB". Se aparecer "silêncio", o Spotify não está
@@ -76,15 +81,15 @@ volume da TV do mundo e o botão **Testar (2s)** no painel.
 
 ## Requisitos
 
-- Windows 10 ou 11 (x64 ou x86; .NET Framework 4.x nativo do Windows).
+- Windows 10 ou 11 (x64 ou x86).
 - Spotify Desktop (PC) tocando na saída escolhida.
 - VB-Audio Virtual Cable (grátis, vb-audio.com/Cable) — ou Stereo Mix / Voicemeeter.
 - Player do VRChat com suporte a stream (ProTV, USharpVideo, VideoTXL).
 
 ## Arquivos neste repositório
 
-- `Fantom_Spotify_1.0.1.exe` — app único (WinForms, C#/.NET 4.x, protegido com
-  ConfuserEx) com o ffmpeg embutido em gzip. O nome do arquivo segue
+- `Fantom_Spotify_1.0.2.exe` — app único nativo (C++ Win32, ffmpeg/x264 estáticos
+  embutidos). O nome do arquivo segue
   `Fantom_Spotify_<versão>.exe`.
 - `spotify-link-version.txt` — manifesto de atualização: `version=`, `exe=`, `notes=`,
   `sha256=`.
@@ -95,14 +100,13 @@ volume da TV do mundo e o botão **Testar (2s)** no painel.
 
 Ao abrir, a janela de verificação lê o manifesto no GitHub, compara com a versão local
 e só libera o botão **Entrar** quando a consulta dá certo e o app está atualizado. Se
-houver versão mais nova, ela baixa o exe, valida PE + SHA-256, aplica (troca o arquivo
-por script oculto e reabre) — o painel só abre depois disso. Sem acesso ao GitHub ou
+houver versão mais nova, ela baixa o exe, valida PE + SHA-256, aplica (renomeia o exe
+em uso para .old, copia o novo e reabre com `--wait-pid`) — o painel só abre depois disso. Sem acesso ao GitHub ou
 com manifesto inválido, o botão **Entrar** fica bloqueado e a janela pede para falar
 pelo Discord (**teteuzao_**) ou GitHub (**github.com/teteuzao**).
 
-Depois de entrar, o app recheca o manifesto a cada 10 minutos. O exe é ofuscado
-(rename unicode, control flow, constants, ref proxy, resources, anti debug/dump/ildasm,
-anti tamper, harden, compressor).
+Depois de entrar, o app recheca o manifesto a cada 10 minutos. O binário é nativo
+(C++ Win32, ffmpeg/x264 estáticos embutidos), sem packer nem ofuscador.
 
 ## Contador de uso
 
@@ -119,6 +123,3 @@ anônimo (abacus, um hit por PC por dia).
 - **Teteuzao**
 - Discord: **teteuzao_**
 - GitHub: **github.com/teteuzao**
-<img width="705" height="711" alt="image" src="https://github.com/user-attachments/assets/d6923410-93d2-4794-8d0a-6a23745743d5" />
-<img width="1365" height="683" alt="image" src="https://github.com/user-attachments/assets/6581607c-2130-48a6-9aa8-5c5a0dc616e6" />
-
