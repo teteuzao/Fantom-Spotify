@@ -1,5 +1,5 @@
 # manifesto de atualizacao do Fantom Spotify
-version=1.0.0
-exe=https://raw.githubusercontent.com/teteuzao/Fantom-Spotify/refs/heads/main/Fantom_Spotify_1.0.0.exe
-notes=versao 1.0.0 - primeira versao nativa em C++ Win32 do Fantom Spotify: painel HUD GDI+ para transmitir o audio do Spotify (ou qualquer som do PC) ao vivo para o VRChat, ffmpeg estatico embutido no exe (sem extrair ffmpeg.exe), capa PNG/JPG/GIF em 640x360 (logo.png padrao), amplificador de volume 100-300% com limitador, link copiavel, reconexao automatica, atualizacao automatica por manifesto no GitHub, contador de uso silencioso e publicador.
-sha256=7a8a9b5e88c875ffb43b97e9b0b4a455a0cf25f96adf35c7153fdacfbd029f92
+version=1.0.1
+exe=https://raw.githubusercontent.com/teteuzao/Fantom-Spotify/refs/heads/main/Fantom_Spotify_1.0.1.exe
+notes=versao 1.0.1 - correcoes: GIF animado funcionando (splitter proprio + delay real do GCE), encoder Baseline single-slice (ultrafast + 1 thread + zerolatency) para evitar artefatos verdes no player, bitrate 500k/1M/2M, atualizador nativo sem cmd/wscript/VBS (renomeia o exe em uso + reinicia com --wait-pid), metadados VERSIONINFO no PE, escala SWS_LANCZOS e melhorias de imagem sem alterar o delay.
+sha256=1208a97166526606271668ab383c9f51132344b3f7b9b84e788ef77b4d5c894d
