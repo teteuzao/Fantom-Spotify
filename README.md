@@ -24,6 +24,9 @@ do programa é privado e não fica neste repositório.
   sem parar a transmissão), configure a tecla ou botão do mouse e segure **Falar
   (segure)** no painel — ou a tecla/botão configurado — para falar. Enquanto fala, a
   fonte principal abaixa (ducking) e a voz é somada ao stream; soltou, corta.
+- **Botão chave do microfone (MIC chave: OFF/ON)**: um clique liga o microfone e ele
+  fica no ar; clicar de novo desliga (serve para clicar uma vez só, ex.: controle do
+  Quest). O push-to-talk e a tecla/botão do mouse continuam funcionando igual.
 - **Amplificador de volume**: 100% (normal), 125%, 150%, 200% ou 300% (`Volume
   (Amplificador)` na seção 2). Ganho linear em float com limitador lookahead (0.95)
   antes do AAC — aumenta o volume sem clipar; em 100% o ganho fica 1 e o limitador em 1
@@ -61,7 +64,7 @@ do programa é privado e não fica neste repositório.
    para `CABLE Input (VB-Audio Virtual Cable)` (Spotify → Configurações → Áudio →
    Saída de áudio do dispositivo). Para continuar ouvindo no fone, use
    Windows → Som → Gravação → `CABLE Output` → Propriedades → aba "Ouvir".
-2. Baixe o `Fantom_Spotify_1.0.3.exe` da raiz do repositório (ou o asset do GitHub
+2. Baixe o `Fantom_Spotify_1.0.4.exe` da raiz do repositório (ou o asset do GitHub
    Release correspondente) e abra.
 3. Na seção 1, confira a fonte (`CABLE Output`) e clique em **Testar (2s)** — precisa
    aparecer "áudio detectado: mean -xx dB". Se aparecer "silêncio", o Spotify não está
@@ -88,7 +91,7 @@ volume da TV do mundo e o botão **Testar (2s)** no painel.
 
 ## Arquivos neste repositório
 
-- `Fantom_Spotify_1.0.3.exe` — app único nativo (C++ Win32, ffmpeg/x264 estáticos
+- `Fantom_Spotify_1.0.4.exe` — app único nativo (C++ Win32, ffmpeg/x264 estáticos
   embutidos). O nome do arquivo segue
   `Fantom_Spotify_<versão>.exe`.
 - `spotify-link-version.txt` — manifesto de atualização: `version=`, `exe=`, `notes=`,
