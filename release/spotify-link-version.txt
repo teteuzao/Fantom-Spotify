@@ -1,5 +1,5 @@
 # manifesto de atualizacao do Fantom Spotify
-version=1.0.1
-exe=https://raw.githubusercontent.com/teteuzao/Fantom-Spotify/refs/heads/main/Fantom_Spotify_1.0.1.exe
-notes=versao 1.0.1 - correcoes: GIF animado funcionando (splitter proprio + delay real do GCE), encoder Baseline single-slice (ultrafast + 1 thread + zerolatency) para evitar artefatos verdes no player, bitrate 500k/1M/2M, atualizador nativo sem cmd/wscript/VBS (renomeia o exe em uso + reinicia com --wait-pid), metadados VERSIONINFO no PE, escala SWS_LANCZOS e melhorias de imagem sem alterar o delay.
-sha256=1208a97166526606271668ab383c9f51132344b3f7b9b84e788ef77b4d5c894d
+version=1.0.3
+exe=https://raw.githubusercontent.com/teteuzao/Fantom-Spotify/refs/heads/main/Fantom_Spotify_1.0.3.exe
+notes=versao 1.0.3 - atualizador nativo: o update grava o exe novo com o nome da nova versao (Fantom_Spotify_<versao>.exe), renomeia o exe em uso para .old, inicia o novo com --wait-pid e apaga o .old (com rollback se falhar); repo mantem so a versao nova; mantidas as correcoes de GIF animado (splitter proprio + delay real do GCE), encoder Baseline single-slice (ultrafast + 1 thread + zerolatency), bitrate 500k/1M/2M, SWS_LANCZOS e VERSIONINFO no PE.
+sha256=5ea2f106ea71ce3d84f8cc1b032c65d635f9d17bced1341cee5cbe5c01099ab0
