@@ -61,7 +61,7 @@ do programa é privado e não fica neste repositório.
    para `CABLE Input (VB-Audio Virtual Cable)` (Spotify → Configurações → Áudio →
    Saída de áudio do dispositivo). Para continuar ouvindo no fone, use
    Windows → Som → Gravação → `CABLE Output` → Propriedades → aba "Ouvir".
-2. Baixe o `Fantom_Spotify_1.0.2.exe` da raiz do repositório (ou o asset do GitHub
+2. Baixe o `Fantom_Spotify_1.0.3.exe` da raiz do repositório (ou o asset do GitHub
    Release correspondente) e abra.
 3. Na seção 1, confira a fonte (`CABLE Output`) e clique em **Testar (2s)** — precisa
    aparecer "áudio detectado: mean -xx dB". Se aparecer "silêncio", o Spotify não está
@@ -88,7 +88,7 @@ volume da TV do mundo e o botão **Testar (2s)** no painel.
 
 ## Arquivos neste repositório
 
-- `Fantom_Spotify_1.0.2.exe` — app único nativo (C++ Win32, ffmpeg/x264 estáticos
+- `Fantom_Spotify_1.0.3.exe` — app único nativo (C++ Win32, ffmpeg/x264 estáticos
   embutidos). O nome do arquivo segue
   `Fantom_Spotify_<versão>.exe`.
 - `spotify-link-version.txt` — manifesto de atualização: `version=`, `exe=`, `notes=`,
