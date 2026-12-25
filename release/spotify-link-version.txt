@@ -2,4 +2,4 @@
 version=1.0.0
 exe=https://raw.githubusercontent.com/teteuzao/Fantom-Spotify/refs/heads/main/Fantom_Spotify_1.0.0.exe
 notes=versao 1.0.0 - primeira versao nativa em C++ Win32 do Fantom Spotify: painel HUD GDI+ para transmitir o audio do Spotify (ou qualquer som do PC) ao vivo para o VRChat, ffmpeg estatico embutido no exe (sem extrair ffmpeg.exe), capa PNG/JPG/GIF em 640x360 (logo.png padrao), amplificador de volume 100-300% com limitador, link copiavel, reconexao automatica, atualizacao automatica por manifesto no GitHub, contador de uso silencioso e publicador.
-sha256=661bf25b1c1d90dceccc89d807d87c8d2190bd653a491ffe96ae91a85b6d3cda
+sha256=0465a4ea99948f2b00fc337dfc3289744154293a87a8a3aae37271d387e57960
