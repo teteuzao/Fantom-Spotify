@@ -119,3 +119,6 @@ anônimo (abacus, um hit por PC por dia).
 - **Teteuzao**
 - Discord: **teteuzao_**
 - GitHub: **github.com/teteuzao**
+<img width="705" height="711" alt="image" src="https://github.com/user-attachments/assets/d6923410-93d2-4794-8d0a-6a23745743d5" />
+<img width="1365" height="683" alt="image" src="https://github.com/user-attachments/assets/6581607c-2130-48a6-9aa8-5c5a0dc616e6" />
+
